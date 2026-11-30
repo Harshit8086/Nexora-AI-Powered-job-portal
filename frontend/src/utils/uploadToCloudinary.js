@@ -1,5 +1,5 @@
-const CLOUD_NAME = "dcpesbd8q"
-const UPLOAD_PRESET = "job-portal"
+const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "dcpesbd8q"
+const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || "job-portal"
 
 /**
  * Uploads a file to Cloudinary using an unsigned upload preset.

@@ -55,12 +55,14 @@ Copy `frontend/.env.example` to `frontend/.env`:
 cp frontend/.env.example frontend/.env
 ```
 
-Set `VITE_API_BASE_URL` to the API Gateway URL (`http://localhost:9000`):
+Set `VITE_API_BASE_URL` to the API Gateway URL (`http://localhost:9000`) and configure Cloudinary for profile/resume image uploads:
 ```env
 VITE_API_BASE_URL=http://localhost:9000
 VITE_CLOUDINARY_CLOUD_NAME=your_cloud_name
 VITE_CLOUDINARY_UPLOAD_PRESET=your_unsigned_upload_preset
 ```
+
+> In [Cloudinary Dashboard](https://cloudinary.com/), copy your **Cloud Name** and create an **Unsigned Upload Preset** under *Settings → Upload → Upload presets*.
 
 ---
 
