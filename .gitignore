@@ -1,0 +1,20 @@
+# Environment & secrets (never commit real .env files)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+target/
+*.jar
+*.war
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log

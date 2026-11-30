@@ -1,0 +1,20 @@
+spring:
+  config:
+    import: optional:classpath:application.yaml
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
+groq:
+  api:
+    key: test-key
+    model: openai/gpt-oss-120b
+    base-url: https://api.groq.com/openai/v1

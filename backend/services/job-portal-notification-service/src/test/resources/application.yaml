@@ -1,0 +1,32 @@
+# Test configuration for the contextLoads smoke test.
+# Shadows src/main/resources/application.yaml on the test classpath, so the
+# optional configserver import never fires and no external services
+# (Spring Cloud Config Server, Eureka, Kafka, mail server) are needed.
+spring:
+  application:
+    name: job-portal-notification-service
+  config:
+    import: ""
+  cloud:
+    config:
+      enabled: false
+      fail-fast: false
+    discovery:
+      enabled: false
+  # Don't try to reach a Kafka broker during tests.
+  kafka:
+    bootstrap-servers: localhost:9092
+    listener:
+      auto-startup: false
+  # JavaMailSender bean is created without contacting any server in tests.
+  mail:
+    host: localhost
+    port: 1025
+    username:
+    password:
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false

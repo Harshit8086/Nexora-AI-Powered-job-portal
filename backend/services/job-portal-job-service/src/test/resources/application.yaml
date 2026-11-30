@@ -1,0 +1,34 @@
+# Test configuration for the contextLoads smoke test.
+# Shadows src/main/resources/application.yaml on the test classpath, so the
+# optional configserver import never fires and no external services
+# (Spring Cloud Config Server, Eureka, PostgreSQL, Redis) are needed.
+spring:
+  application:
+    name: job-portal-job-service
+  config:
+    import: ""
+  cloud:
+    config:
+      enabled: false
+      fail-fast: false
+    discovery:
+      enabled: false
+  # In-memory database; schema is created and dropped per test run.
+  datasource:
+    url: jdbc:h2:mem:job-service-test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+  # No caching backend needed for the smoke test.
+  cache:
+    type: none
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
